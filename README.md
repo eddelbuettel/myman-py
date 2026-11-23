@@ -24,26 +24,27 @@ small package obliges and offers a random draw each time its `myman()` function 
 Python package benefits from the corresponding [R package][rpkg] and uses the csv file created and
 packaged there.
 
-The Python package is equivalent to the R package in its core aspect but each call will only return one
-post. The R package also has two auxiliary functions.
+The Python package mirrors the R package. Just as in R, `myman()` returns an object
+for each draw, `posts` and `men` are available as auxiliary functions, and more
+than one post can be drawn at a time. The data is read once and then cached.
 
 ### Example
 
-The simple file `main.py` illustrates three calling examples with (numeric) index, target, or
-topical index.
-
-```sh
-$ ./main.py 
+```python
+>>> from myman import myman, posts, men
+>>> print(myman(ind=1)[0])                  # indexed draw
 My man looks like Pat Boone being tased.
-         -- about Stephen Miller on 2026-07-16
+	 -- about Stephen Miller on 2026-07-16
 
-My man looks like a superhero whose power is Bryl Cream.
-         -- about Scott Bessent on 2026-08-31
+>>> print(myman(target="Miller")[0])        # random draw against one target
+My man looks like he carries a flask filled with ether.
+	 -- about Stephen Miller on 2026-07-21
 
-My man looks like he's asked the maitre'd to remove a party of \
-four he finds visually unpleasant.
-         -- about Scott Bessent on 2026-08-30
-
+>>> for post in myman("maitre"):            # all posts mentioning a "maitre'd"
+...     print(post, end="")
+...
+>>> myman(posts=3)                          # three random draws
+>>> len(posts()), len(men())                # 2409 15
 ```
 
 ### Author
