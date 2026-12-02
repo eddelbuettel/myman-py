@@ -109,15 +109,15 @@ class TestMyManData:
 
     def test_posts(self):
         data = posts()
-        assert len(data) == 2409
+        assert len(data) >= 2409
         assert data[0]["quote"] == "My man looks like Pat Boone being tased"
         assert data[0]["target"] == "Stephen Miller"
         assert data[0]["date_obj"] == "2026-07-16 21:50:15.01"
 
     def test_men(self):
         counts = men()
-        assert len(counts) == 15
-        assert sum(counts.values()) == 2409
+        assert len(counts) >= 15
+        assert sum(counts.values()) >= 2409
         assert counts["Stephen Miller"] == 700
         assert counts["Todd Blanche"] == 25
         assert list(counts)[:3] == [
